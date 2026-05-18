@@ -1,0 +1,15 @@
+{
+  "name": "se-event-management",
+  "version": "1.0.0",
+  "description": "Module 1 - Event Management Website for Software Engineering events (UI/UX Demo)",
+  "private": true,
+  "scripts": {
+    "client": "cd client && npm run dev",
+    "server": "cd server && npm run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "name": "Admin",
+    "email": "admin@example.com",
+    "passwordHash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "role": "admin",
+    "createdAt": "2026-02-19T07:17:53.510Z"
+  },
+  {
+    "id": "2",
+    "name": "Shwetha",
+    "email": "ss@gmail.com",
+    "passwordHash": "bcb15f821479b4d5772bd0ca866c00ad5f926e3580720659cc80d39c9d09802a",
+    "role": "member",
+    "createdAt": "2026-02-19T07:22:35.825Z"
+  },
+  {
+    "id": "3",
+    "name": "Varshaa",
+    "email": "varsha@gmail.com",
+    "passwordHash": "fe68a21fc76bba7b3a3d8e454eca8cd258de68fd08dddf035f23ddbdce6fc049",
+    "role": "member",
+    "createdAt": "2026-02-19T09:32:31.993Z"
+  },
+  {
+    "id": "4",
+    "name": "Varshaa",
+    "email": "abc@gmail.com",
+    "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+    "role": "member",
+    "createdAt": "2026-03-17T05:26:08.961Z"
+  },
+  {
+    "id": "5",
+    "name": "Swarga",
+    "email": "swarga@gmail.com",
+    "passwordHash": "2a8610aefdd0028c6bf074dd18721c0ef8bc43241cc7a653d7aedf2036bdf6b3",
+    "role": "member",
+    "createdAt": "2026-05-17T13:40:41.604Z"
+  },
+  {
+    "id": "6",
+    "name": "Harini",
+    "email": "harini@gmail.com",
+    "passwordHash": "d26301a51a43c8d28422ccde8772f40cd9840047f9fd43aea32c005ee2d37a1e",
+    "role": "member",
+    "createdAt": "2026-05-17T14:42:38.338Z"
+  },
+  {
+    "id": "7",
+    "name": "Varshaa M",
+    "email": "varshaa@gmail.com",
+    "passwordHash": "5433c18cffbfa0c9d5416d25b6ff8d0e2c21d21c8b209e4271c8da24e0e6ea2f",
+    "role": "member",
+    "createdAt": "2026-05-17T14:44:51.668Z"
+  },
+  {
+    "id": "8",
+    "name": "Elena",
+    "email": "elena@gmail.com",
+    "passwordHash": "21ab1fd4a4dc7c8ad590c704e9552323a43e4090d8909726e4dc78f0b2a2aaa1",
+    "role": "member",
+    "createdAt": "2026-05-17T14:46:21.896Z"
+  },
+  {
+    "id": "9",
+    "name": "shwetha",
+    "email": "shwetha@gmail.com",
+    "passwordHash": "2a8610aefdd0028c6bf074dd18721c0ef8bc43241cc7a653d7aedf2036bdf6b3",
+    "role": "member",
+    "createdAt": "2026-05-18T04:36:19.855Z"
+  }
+]

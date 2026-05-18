@@ -1,0 +1,17 @@
+{
+  "name": "se-event-server",
+  "version": "1.0.0",
+  "description": "Module 1 - Placeholder backend for Event Management (no DB)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.4.2",
+    "express": "^4.18.2",
+    "razorpay": "^2.9.6"
+  }
+}
