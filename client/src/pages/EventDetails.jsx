@@ -7,6 +7,9 @@ import { useNotifications } from '../context/NotificationContext'
 import { useAuth } from '../context/AuthContext'
 import { getGoogleCalendarUrl } from '../utils/googleCalendar'
 import { openRazorpayCheckout, formatInr } from '../utils/razorpay'
+import { getReviews } from '../api/reviews'
+import { EventReviewsList, ReviewSubmitForm } from '../components/EventReviews'
+import { toggleFavorite, isFavorite } from '../utils/favorites'
 
 export default function EventDetails() {
   const { id } = useParams()
@@ -21,14 +24,17 @@ export default function EventDetails() {
   const [submitting, setSubmitting] = useState(false)
   const [paying, setPaying] = useState(false)
   const [deleting, setDeleting] = useState(false)
+  const [eventReviews, setEventReviews] = useState([])
+  const [saved, setSaved] = useState(false)
 
   const load = () => {
     if (!id) return
     setLoading(true)
-    Promise.all([getEventById(id), getRegistrations(id)])
-      .then(([ev, regs]) => {
+    Promise.all([getEventById(id), getRegistrations(id), getReviews({ eventId: id }).catch(() => [])])
+      .then(([ev, regs, revs]) => {
         setEvent(ev)
         setRegistrations(regs)
+        setEventReviews(revs)
       })
       .catch(() => setEvent(null))
       .finally(() => setLoading(false))
@@ -41,6 +47,10 @@ export default function EventDetails() {
   useEffect(() => {
     if (user?.name) setRegisterForm((f) => ({ ...f, name: f.name || user.name, email: f.email || user.email }))
   }, [user])
+
+  useEffect(() => {
+    if (user?.email && id) setSaved(isFavorite(user.email, id))
+  }, [user?.email, id])
 
   const slotsFull = event?.slotsFull
   const slotsLabel = event?.slotsTotal > 0
@@ -162,6 +172,20 @@ export default function EventDetails() {
   const isPaidEvent = Boolean(event?.requiresPayment && Number(event?.amount) > 0)
   const paymentPending = myReg?.paymentStatus === 'pending'
   const paymentPaid = myReg?.paymentStatus === 'paid' || myReg?.paymentStatus === 'not_required'
+  const canReview = myReg?.attended && user?.email
+  const alreadyReviewed = eventReviews.some(
+    (r) => r.userEmail?.toLowerCase() === user?.email?.toLowerCase(),
+  )
+
+  const handleWishlist = () => {
+    if (!user?.email) {
+      addNotification('Log in to save events to your wishlist', 'error')
+      return
+    }
+    toggleFavorite(user.email, id)
+    setSaved(isFavorite(user.email, id))
+    addNotification(saved ? 'Removed from wishlist' : 'Saved to wishlist')
+  }
 
   return (
     <main className="min-h-[60vh]">
@@ -231,6 +255,11 @@ export default function EventDetails() {
               >
                 Add to Google Calendar
               </a>
+              {!isAdmin && (
+                <button type="button" onClick={handleWishlist} className="btn-secondary">
+                  {saved ? '♥ Saved' : '♡ Save to wishlist'}
+                </button>
+              )}
 
               {myReg?.attendanceApproved && paymentPaid && (
                 <Link to={`/certificate/${myReg.id}`} className="btn-primary">
@@ -295,6 +324,23 @@ export default function EventDetails() {
                   </button>
                 </>
               )}
+            </div>
+
+            {canReview && !alreadyReviewed && (
+              <div className="mt-10 border-t border-gray-200 pt-8 dark:border-gray-700">
+                <ReviewSubmitForm
+                  registration={myReg}
+                  userEmail={user.email}
+                  onSubmitted={() => getReviews({ eventId: id }).then(setEventReviews)}
+                />
+              </div>
+            )}
+
+            <div className="mt-10 border-t border-gray-200 pt-8 dark:border-gray-700">
+              <h3 className="font-semibold text-gray-900 dark:text-white">Reviews</h3>
+              <div className="mt-4">
+                <EventReviewsList eventId={id} key={eventReviews.length} />
+              </div>
             </div>
 
             {isAdmin && registrations.length > 0 && (

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import EventCard from '../components/EventCard'
+import EventChatbot from '../components/EventChatbot'
 import { getEvents } from '../api/events'
 
 export default function Landing() {
@@ -68,6 +69,18 @@ export default function Landing() {
               ))}
             </>
           )}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6 lg:px-8">
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white text-center sm:text-left">
+          Find your next event
+        </h2>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">
+          Describe what you want — our Event Finder suggests matches instantly.
+        </p>
+        <div className="mt-6 max-w-2xl mx-auto sm:mx-0">
+          <EventChatbot />
         </div>
       </section>
     </main>

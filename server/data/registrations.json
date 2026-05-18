@@ -58,14 +58,15 @@
     "eventTitle": "Wushu",
     "name": "Varshaa M",
     "email": "varshaa@gmail.com",
-    "attended": false,
-    "attendanceApproved": false,
-    "paymentStatus": "pending",
+    "attended": true,
+    "attendanceApproved": true,
+    "paymentStatus": "paid",
     "paymentAmount": 500,
     "paymentCurrency": "INR",
-    "razorpayOrderId": "order_SqVKTrzpiKnTnC",
-    "razorpayPaymentId": null,
-    "createdAt": "2026-05-17T16:54:01.760Z"
+    "razorpayOrderId": "order_Sqjsd4uLity5Ov",
+    "razorpayPaymentId": "pay_Sqjsq7SEZ8xGHE",
+    "createdAt": "2026-05-17T16:54:01.760Z",
+    "paidAt": "2026-05-18T07:08:32.522Z"
   },
   {
     "id": "8",
@@ -73,8 +74,8 @@
     "eventTitle": "Wushu",
     "name": "Harini",
     "email": "harini@gmail.com",
-    "attended": false,
-    "attendanceApproved": false,
+    "attended": true,
+    "attendanceApproved": true,
     "paymentStatus": "pending",
     "paymentAmount": 500,
     "paymentCurrency": "INR",
@@ -88,14 +89,15 @@
     "eventTitle": "Wushu",
     "name": "shwetha",
     "email": "shwetha@gmail.com",
-    "attended": false,
-    "attendanceApproved": false,
-    "paymentStatus": "pending",
+    "attended": true,
+    "attendanceApproved": true,
+    "paymentStatus": "paid",
     "paymentAmount": 500,
     "paymentCurrency": "INR",
-    "razorpayOrderId": null,
-    "razorpayPaymentId": null,
-    "createdAt": "2026-05-18T04:36:51.450Z"
+    "razorpayOrderId": "order_SqjSwFHS3NIbOn",
+    "razorpayPaymentId": "pay_SqjT5t9Zf77KAY",
+    "createdAt": "2026-05-18T04:36:51.450Z",
+    "paidAt": "2026-05-18T06:44:17.155Z"
   },
   {
     "id": "10",
@@ -121,11 +123,12 @@
     "email": "shwetha@gmail.com",
     "attended": false,
     "attendanceApproved": false,
-    "paymentStatus": "pending",
+    "paymentStatus": "paid",
     "paymentAmount": 499,
     "paymentCurrency": "INR",
-    "razorpayOrderId": "order_SqhmTYFo4x5bc1",
-    "razorpayPaymentId": null,
-    "createdAt": "2026-05-18T05:04:50.097Z"
+    "razorpayOrderId": "order_SqjS6W42k11rAK",
+    "razorpayPaymentId": "pay_SqjSLKxqNFBzSX",
+    "createdAt": "2026-05-18T05:04:50.097Z",
+    "paidAt": "2026-05-18T06:43:29.715Z"
   }
 ]

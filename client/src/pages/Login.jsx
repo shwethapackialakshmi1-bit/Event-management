@@ -37,7 +37,7 @@ export default function Login() {
             Login
           </h1>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-            Sign in to your account. Use admin@example.com / admin123 for admin.
+            Sign in with your registered email and password.
           </p>
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>

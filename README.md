@@ -66,7 +66,7 @@ npm run client
 
 **Test cards:** [Razorpay test card details](https://razorpay.com/docs/payments/payments/test-card-details/) (e.g. card `4111 1111 1111 1111`, any future expiry, any CVV).
 
-**Admin test login:** `admin@example.com` / `admin123`
+**Admin test login:** `admin@gmail.com` / `admin123`
 
 **Paid event flow:** Admin creates event with “Paid event” + amount → participant registers → Razorpay checkout opens → payment verified on server → registration status `paid`.
 
